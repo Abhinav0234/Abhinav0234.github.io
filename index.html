@@ -3,97 +3,306 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abhinav Boora — Security, games &amp; a little curiosity</title>
-  <meta name="description" content="The personal studio of Abhinav Boora: National Cyber Scholar, IndyHAX co-founder, game developer, and student in Virginia.">
+  <title>Abhinav Boora — Cybersecurity &amp; Game Development</title>
+  <meta name="description" content="Abhinav Boora is a cybersecurity student, National Cyber Scholar, and IndyHAX co-founder in Virginia. Explore his competitions, certifications, and games.">
   <meta name="author" content="Abhinav Boora">
-  <meta name="theme-color" content="#f5f3eb">
-  <meta property="og:title" content="Abhinav Boora — Security, games & a little curiosity">
-  <meta property="og:description" content="CTFs, game worlds, and bringing people together. Explore what I'm building and learning.">
+  <meta name="theme-color" content="#ff5025">
+  <meta property="og:title" content="Abhinav Boora — Cybersecurity &amp; Game Development">
+  <meta property="og:description" content="Projects, competition results, and credentials from a cybersecurity student and independent game developer in Virginia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abhiboora.com/">
   <meta property="og:image" content="https://abhiboora.com/img/cyberquest-stage.jpg">
+  <meta property="og:image:alt" content="Abhinav on stage at Lockheed Martin CyberQuest">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1067">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://abhiboora.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="script.js?v=2" defer></script>
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script src="script.js?v=5" defer></script>
 </head>
-<body class="home">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="Abhinav Boora, home">abhi<span>.</span></a>
-      <nav class="main-nav" aria-label="Main navigation" id="navLinks">
-        <a href="#projects">Work</a><a href="#achievements">Achievements</a><a href="#connect">Say hello</a>
-      </nav>
-      <div class="header-controls">
-        <button class="motion-toggle" type="button" aria-pressed="true" hidden>Motion <span>on</span></button>
-        <button class="nav-toggle" type="button" id="navToggle" aria-controls="navLinks" aria-expanded="false" hidden>Menu</button>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="cover printed" id="top">
+    <div class="imprint">
+      <img class="monogram" src="favicon.svg" width="78" height="48" alt="AB">
+      <p class="place">
+        <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+          <circle cx="14" cy="14" r="12"/>
+          <ellipse cx="14" cy="14" rx="6" ry="12"/>
+          <path d="M2 14h24M4.2 7.5q10 4 19.6 0M4.2 20.5q10-4 19.6 0M14 2v24"/>
+        </svg>
+        Virginia, USA <time hidden></time>
+      </p>
+      <div class="outlets">
+        <a href="https://github.com/Abhinav0234" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/abhinavboora/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="resume" href="Abhinav-Boora-Resume.pdf?v=2" target="_blank" rel="noopener">Résumé <small>PDF</small></a>
       </div>
+    </div>
+
+    <div class="front">
+      <h1>Abhinav <span>Boora</span></h1>
+      <a class="cutout" href="img/cyberquest-stage.jpg" data-enlarge aria-label="View original photograph from CyberQuest 2026">
+        <!-- The paths follow the stage photograph in its original 1600 × 1067 coordinates. -->
+        <svg viewBox="692 451 360 334" aria-hidden="true">
+          <defs>
+            <clipPath id="silhouette">
+              <path d="M720 790L728 779Q733 766 734 749L740 720Q746 682 758 673Q771 660 792 651L831 641L836 631Q840 617 849 616L848 609Q836 602 829 590L823 578L821 558L817 568L819 557L815 557L812 544L807 543L808 540L804 540Q798 528 805 517L809 510L805 515Q808 499 817 491L812 494Q821 476 834 475Q843 463 855 466L849 463L861 466L874 463L869 466L884 465L880 463Q892 464 902 472L900 467Q907 475 918 478L914 478Q925 483 927 497L929 493L929 507L931 505L929 515Q933 528 929 535L927 542L925 537Q928 558 917 568L920 578L916 576L916 584L912 581L913 588L910 586L915 615Q937 619 938 639L939 644L969 652Q996 660 1013 680Q1019 687 1020 715L1025 743L1023 745L1028 782L1027 790Z"/>
+            </clipPath>
+            <pattern id="ink" width="1.9" height="1.9" patternUnits="userSpaceOnUse">
+              <circle cx=".95" cy=".95" r=".46" fill="#191611"/>
+            </pattern>
+          </defs>
+          <image href="img/cyberquest-stage.jpg" width="1600" height="1067" clip-path="url(#silhouette)"/>
+          <rect x="692" y="451" width="360" height="334" clip-path="url(#silhouette)" fill="url(#ink)" opacity=".34"/>
+        </svg>
+        <span class="caption">CyberQuest ’26 <span aria-hidden="true">+</span></span>
+      </a>
+    </div>
+
+    <div class="deck">
+      <div class="intro">
+        <p>Cybersecurity student<br>&amp; <em>game developer.</em></p>
+        <p>I’m a National Cyber Scholar and co‑founder of <a href="#project-indy">IndyHAX</a>. I compete in CTFs and build games in Java and Unreal Engine 5.</p>
+      </div>
+      <nav class="contents" aria-label="Table of contents">
+        <a href="#achievements"><span>01</span>Recognition</a>
+        <a href="#projects"><span>02</span>Projects</a>
+        <a href="#about"><span>03</span>Profile</a>
+        <a href="#connect"><span>04</span>Contact</a>
+      </nav>
     </div>
   </header>
 
+  <nav class="reader" aria-label="Chapters">
+    <a href="#top" class="home" aria-label="Back to cover"><img src="favicon.svg" width="48" height="30" alt=""></a>
+    <button class="menu" type="button" hidden aria-expanded="false" aria-label="Contents" aria-controls="chapters">Contents</button>
+    <div id="chapters">
+      <a href="#achievements">Recognition</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">Profile</a>
+      <a href="#connect">Contact</a>
+    </div>
+    <a class="resume" href="Abhinav-Boora-Resume.pdf?v=2" target="_blank" rel="noopener">Résumé <small>PDF</small></a>
+  </nav>
+
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero-photo">
-        <img src="img/cyberquest-stage.jpg" alt="Abhinav speaking at a microphone during the Lockheed Martin CyberQuest competition" width="1600" height="1067" fetchpriority="high" decoding="async">
-      </figure>
-      <div class="hero-inner container"><div class="hero-copy">
-        <p class="eyebrow">Abhinav Boora <span class="eyebrow-divider">/</span> Virginia, USA</p>
-        <h1 id="hero-title"><span class="line-mask"><span>I like figuring</span></span><span class="line-mask"><span>things <em>out.</em></span></span></h1>
-        <p class="hero-description"><strong>I'm a student in Virginia focused on cybersecurity and digital forensics.</strong> I compete in CTFs, train through SANS, and build games in Java and Unreal Engine 5.</p>
-        <p class="hero-education">Independence High School · Class of 2027<br>Academies of Loudoun · MATA CISCO DE, 2026–2027</p>
-        <a class="button button-dark" href="#projects">Explore my work</a>
-      </div></div>
+    <section class="chapter recognition" id="achievements" aria-labelledby="record-title">
+      <header class="chapter-head">
+        <h2 id="record-title"><span>01</span>Recognition</h2>
+        <div class="choices" role="group" aria-label="Filter recognition" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="comp" aria-pressed="false">Competitions</button>
+          <button type="button" data-filter="cert" aria-pressed="false">Credentials</button>
+        </div>
+      </header>
+      <div class="record" aria-live="polite">
+        <section class="honors" data-category="cert">
+          <h3>Scholarship &amp; certifications</h3>
+          <ul>
+            <li class="scholar">
+              <a href="img/badges/national-cyber-scholar.webp" data-enlarge aria-label="Enlarge National Cyber Scholar badge">
+                <img src="img/badges/national-cyber-scholar.webp" alt="National Cyber Scholar badge" loading="lazy" decoding="async" width="144" height="144">
+              </a>
+              <div>
+                <span class="date">2024 / Scholarship</span>
+                <h4>National Cyber Scholar</h4>
+                <p>This scholarship gave me full access to the SANS Cyber Foundations Academy.</p>
+              </div>
+            </li>
+            <li>
+              <a href="img/badges/it-specialist-cybersecurity.webp" data-enlarge aria-label="Enlarge IT Specialist — Cybersecurity badge">
+                <img src="img/badges/it-specialist-cybersecurity.webp" alt="IT Specialist — Cybersecurity badge" loading="lazy" decoding="async" width="68" height="68">
+              </a>
+              <div>
+                <span class="date">2026 / Pearson</span>
+                <h4>IT Specialist in Cybersecurity</h4>
+                <p>Threat mitigation, network security, and security fundamentals</p>
+              </div>
+            </li>
+            <li>
+              <a href="img/badges/it-specialist-network-security.webp" data-enlarge aria-label="Enlarge IT Specialist — Network Security badge">
+                <img src="img/badges/it-specialist-network-security.webp" alt="IT Specialist — Network Security badge" loading="lazy" decoding="async" width="68" height="68">
+              </a>
+              <div>
+                <span class="date">2026 / Pearson</span>
+                <h4>IT Specialist in Network Security</h4>
+                <p>Securing infrastructure, identifying vulnerabilities, and planning defenses</p>
+              </div>
+            </li>
+            <li>
+              <a href="img/badges/it-specialist-networking.webp" data-enlarge aria-label="Enlarge IT Specialist — Networking badge">
+                <img src="img/badges/it-specialist-networking.webp" alt="IT Specialist — Networking badge" loading="lazy" decoding="async" width="68" height="68">
+              </a>
+              <div>
+                <span class="date">2025 / Pearson</span>
+                <h4>IT Specialist in Networking</h4>
+                <p>Network configuration, infrastructure, and protocol troubleshooting</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="results" data-category="comp">
+          <h3>Competition results</h3>
+          <ul>
+            <li>
+              <span class="rank" aria-label="1st place">1<sup>st</sup></span>
+              <div><h4>Cyber Security Drone Competition</h4><p>George Mason University · Drone security and exploitation</p></div>
+              <span class="date">2026</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="3rd place">3<sup>rd</sup></span>
+              <div><h4>Lockheed Martin CyberQuest</h4><p>Bethesda, MD · Capture the flag challenges designed by defense professionals</p></div>
+              <span class="date">2026</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="Platinum tier">Platinum</span>
+              <div><h4>CyberPatriot</h4><p>Air Force Association · Hardening Windows and Linux systems in timed rounds</p></div>
+              <span class="date">3 years</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="1st place">1<sup>st</sup></span>
+              <div><h4>FBLA Network Design</h4><p>Regional Conference · Designing secure networks for business scenarios</p></div>
+              <span class="date">2026</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="3rd place">3<sup>rd</sup></span>
+              <div><h4>LoveBytes CTF</h4><p>Virginia Tech · Capture the flag</p></div>
+              <span class="date">2026</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="5th place">5<sup>th</sup></span>
+              <div><h4>3C Virginia HSCyber Cup CTF</h4><p>Defending virtual networks and responding to live threats</p></div>
+              <span class="date">2026</span>
+            </li>
+            <li>
+              <span class="rank" aria-label="2nd place">2<sup>nd</sup></span>
+              <div><h4>Divergent Teams DC Hackathon</h4><p>Computer Science track · Timed problem solving</p></div>
+              <span class="date">2025</span>
+            </li>
+          </ul>
+        </section>
+      </div>
     </section>
 
-    <div class="proof-strip container" aria-label="A few highlights"><span>National Cyber Scholar</span><span>CyberPatriot · Platinum tier</span><span>IndyHAX · Co-founder</span></div>
-
-    <section class="section container" id="projects" aria-labelledby="work-heading">
-      <div class="section-heading reveal"><div><p class="eyebrow">Selected work</p><h2 id="work-heading">Follow the curiosity.</h2></div></div>
-      <div class="project-picker" aria-label="Choose a project" hidden>
-        <button type="button" data-project-select="indy" aria-pressed="true" aria-controls="project-indy">IndyHAX <span>Community</span></button>
-        <button type="button" data-project-select="unfolded" aria-pressed="false" aria-controls="project-unfolded">Unfolded <span>Game development</span></button>
-        <button type="button" data-project-select="expedikiro" aria-pressed="false" aria-controls="project-expedikiro">Expedikiro <span>Open source</span></button>
-      </div>
-      <div class="project-stage">
-        <article class="work-panel" id="project-indy" data-project="indy" aria-labelledby="indy-heading">
-          <div class="work-visual visual-indy"><span class="visual-label">A student CTF + hackathon</span><div class="indy-logo"><img src="img/indyhax-logo.webp" alt="IndyHAX logo: a gnome wearing goggles riding a yellow duck" width="500" height="500" loading="lazy"></div><span class="visual-bottom">IndyHAX / Independence High School</span></div>
-          <div class="work-copy"><p class="eyebrow">Community × security</p><h3 id="indy-heading">Better when we<br>figure it out together.</h3><p>I co-founded IndyHAX, a hybrid CTF and hackathon for high school students to tackle cybersecurity challenges and build coding projects together.</p><p class="project-meta">My role / Co-founder</p><div class="link-row"><a class="button button-dark" href="https://indyhax.com/" target="_blank" rel="noopener noreferrer">Visit IndyHAX</a></div></div>
+    <section class="chapter studio" id="projects" aria-labelledby="projects-title">
+      <header class="chapter-head">
+        <h2 id="projects-title"><span>02</span>Projects</h2>
+        <div class="choices" role="group" aria-label="Project layout" hidden>
+          <button type="button" data-layout="showcase" aria-pressed="true">Showcase</button>
+          <button type="button" data-layout="list" aria-pressed="false">List</button>
+        </div>
+      </header>
+      <nav class="picker" aria-label="Choose a project" hidden>
+        <a href="#project-expedikiro">Expedikiro</a>
+        <a href="#project-unfolded">Unfolded</a>
+        <a href="#project-indy">IndyHAX</a>
+      </nav>
+      <div class="reel" aria-live="polite">
+        <article id="project-expedikiro" class="expedikiro">
+          <div class="art">
+            <a href="img/expedikiro.webp" data-enlarge aria-label="Enlarge Expedikiro gameplay">
+              <img src="img/expedikiro.webp" alt="Expedikiro gameplay with two pixel characters facing each other in an arena" width="627" height="396" loading="lazy">
+            </a>
+          </div>
+          <div class="project-copy">
+            <p class="credit">Java / Open source</p>
+            <h3>Expedikiro</h3>
+            <p>How do you make a parry feel right? I built this Java prototype to experiment with timing and game architecture. The combat draws on <em>Sekiro</em> and <em>Expedition 33</em>.</p>
+            <a href="https://github.com/Abhinav0234/expedikiro" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+          </div>
         </article>
-        <article class="work-panel" id="project-unfolded" data-project="unfolded" aria-labelledby="unfolded-heading">
-          <div class="work-visual visual-unfolded"><span class="visual-label">Codename: Unfolded</span><div class="door-scene" aria-hidden="true"><div class="door-frame"><div class="door-leaf"></div></div></div><span class="visual-bottom">Concept artwork / Unreal Engine 5</span></div>
-          <div class="work-copy"><p class="eyebrow">Game development</p><h3 id="unfolded-heading">Something is<br>behind that door.</h3><p>Unfolded is the working codename for a horror game I'm developing in Unreal Engine 5.</p><p class="project-meta">Status / In development</p></div>
+        <article id="project-unfolded" class="unfolded printed">
+          <div class="art" role="img" aria-label="Concept illustration of an open doorway casting light into a dark room">
+            <div class="threshold"></div>
+          </div>
+          <div class="project-copy">
+            <p class="credit">Unreal Engine 5 / In development</p>
+            <h3>Unfolded</h3>
+            <p>Unfolded is the working title of the independent horror game I’m developing in Unreal Engine 5.</p>
+            <p class="note">Doorway concept artwork</p>
+          </div>
         </article>
-        <article class="work-panel" id="project-expedikiro" data-project="expedikiro" aria-labelledby="expedikiro-heading">
-          <div class="work-visual visual-expedikiro"><span class="visual-label">Expedikiro / Java</span><img src="img/expedikiro.webp" alt="Expedikiro prototype showing two characters in a combat arena with health bars" width="627" height="396" loading="lazy"><span class="visual-bottom">Actual gameplay / Open source prototype</span></div>
-          <div class="work-copy"><p class="eyebrow">Code × combat systems</p><h3 id="expedikiro-heading">One more attempt.<br>One better parry.</h3><p>An open source Java game prototype exploring combat systems inspired by Sekiro and Expedition 33. My focus: combat mechanics and game architecture.</p><p class="project-meta">Built with / Java</p><div class="link-row"><a class="button button-dark" href="https://github.com/Abhinav0234/expedikiro" target="_blank" rel="noopener noreferrer">Explore the code</a></div></div>
+        <article id="project-indy" class="indy printed">
+          <div class="art">
+            <img src="img/indyhax-logo.webp" alt="The IndyHAX gnome wearing goggles and riding a yellow duck" width="500" height="500" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <p class="credit">Co-founder / Student event</p>
+            <h3>IndyHAX</h3>
+            <p>I co-founded IndyHAX at Independence High School. We combined a capture the flag (CTF) competition with a hackathon so high school students can solve security challenges, build a project, or try both.</p>
+            <a href="https://indyhax.com/" target="_blank" rel="noopener noreferrer">Visit IndyHAX</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section container" id="achievements" aria-labelledby="achievements-heading">
-      <div class="section-heading reveal"><div><p class="eyebrow">A few milestones</p><h2 id="achievements-heading">The work adds up.</h2></div><p class="section-aside">Competitions, credentials,<br>and lessons along the way.</p></div>
-      <div class="filter-tabs" id="filterTabs" aria-label="Filter achievements" hidden><button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All milestones</button><button class="filter-btn" type="button" data-filter="cert" aria-pressed="false">Credentials</button><button class="filter-btn" type="button" data-filter="comp" aria-pressed="false">Competitions</button></div>
-      <div class="achievement-list" id="achievementsGrid">
-        <article class="achievement-row" data-cat="cert"><span class="achievement-result">Award</span><div class="credential-content"><img class="credential-badge" src="img/badges/national-cyber-scholar.webp" alt="National Cyber Scholarship Scholar badge" width="400" height="400" loading="lazy" decoding="async"><div class="credential-copy"><h3>National Cyber Scholar</h3><p>SANS Cyber Foundations Academy Scholarship</p><p class="achievement-detail">Recognition for cybersecurity performance and full access to the Cyber Foundations Academy.</p></div></div><span class="achievement-year">2024</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">3rd place</span><div><h3>Lockheed Martin CyberQuest</h3><p>Bethesda · CTF challenges designed by defense professionals</p></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">1st place</span><div><h3>Cyber Security Drone Competition</h3><p>George Mason University · Drone security and exploitation</p></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">Platinum tier</span><div><h3>CyberPatriot</h3><p>Air Force Association · Hardening Windows and Linux in timed rounds</p></div><span class="achievement-year">3 years</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">5th place</span><div><h3>3C Virginia HSCyber Cup CTF</h3><p>Defending virtual networks and responding to live threats</p></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">3rd place</span><div><h3>LoveBytes CTF</h3><p>Virginia Tech · Capture the flag</p></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">1st place</span><div><h3>FBLA Network Design</h3><p>Regional Conference · Secure network infrastructure for business scenarios</p></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="comp"><span class="achievement-result">2nd place</span><div><h3>Divergent Teams DC Hackathon</h3><p>Computer Science track · Timed problem solving</p></div><span class="achievement-year">2025</span></article>
-        <article class="achievement-row" data-cat="cert"><span class="achievement-result">Certification</span><div class="credential-content"><img class="credential-badge" src="img/badges/it-specialist-cybersecurity.webp" alt="Pearson IT Specialist Cybersecurity badge" width="600" height="600" loading="lazy" decoding="async"><div class="credential-copy"><h3>IT Specialist — Cybersecurity</h3><p>Pearson · Threat mitigation, network security, and core security principles</p></div></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="cert"><span class="achievement-result">Certification</span><div class="credential-content"><img class="credential-badge" src="img/badges/it-specialist-network-security.webp" alt="Pearson IT Specialist Network Security badge" width="680" height="680" loading="lazy" decoding="async"><div class="credential-copy"><h3>IT Specialist — Network Security</h3><p>Pearson · Securing infrastructure, finding vulnerabilities, and defense strategies</p></div></div><span class="achievement-year">2026</span></article>
-        <article class="achievement-row" data-cat="cert"><span class="achievement-result">Certification</span><div class="credential-content"><img class="credential-badge" src="img/badges/it-specialist-networking.webp" alt="Pearson IT Specialist Networking badge" width="680" height="680" loading="lazy" decoding="async"><div class="credential-copy"><h3>IT Specialist — Networking</h3><p>Pearson · Network configuration, protocol troubleshooting, and infrastructure</p></div></div><span class="achievement-year">2025</span></article>
+    <section id="about" class="chapter profile" aria-labelledby="profile-title">
+      <header class="chapter-head">
+        <h2 id="profile-title"><span>03</span>Profile</h2>
+        <a class="download" href="Abhinav-Boora-Resume.pdf?v=2" download="Abhinav-Boora-Resume.pdf">Download résumé (PDF)</a>
+      </header>
+      <div class="essay">
+        <p>I like figuring <em>things out.</em></p>
+        <div>
+          <p>I study cybersecurity and networking in Virginia, train through SANS, and compete in capture the flag events. I’m drawn to digital forensics because you can piece together what happened on a computer from the traces left behind.</p>
+          <p>When I’m making a game, I get to decide what the player discovers and when.</p>
+        </div>
+      </div>
+      <div class="colophon">
+        <figure>
+          <a href="img/cyberquest-stage.jpg" data-enlarge>
+            <img src="img/cyberquest-stage.jpg" width="1600" height="1067" loading="lazy" alt="Abhinav speaking on stage at the Lockheed Martin CyberQuest competition">
+          </a>
+          <figcaption>CyberQuest 2026 <span>Bethesda, MD</span></figcaption>
+        </figure>
+        <div>
+          <h3>Education</h3>
+          <dl>
+            <dt>Independence High School</dt>
+            <dd>Class of 2027</dd>
+            <dt>Academies of Loudoun</dt>
+            <dd>MATA Cisco DE · 2026–2027</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Technical skills</h3>
+          <dl>
+            <dt>Cybersecurity &amp; networking</dt>
+            <dd>Windows and Linux hardening, network design, configuration, and troubleshooting</dd>
+            <dt>Software &amp; game development</dt>
+            <dd>Java, Unreal Engine 5, game architecture, and combat systems</dd>
+          </dl>
+        </div>
       </div>
     </section>
-
-    <section class="contact-section" id="connect" aria-labelledby="contact-heading"><div class="container contact-inner"><div class="reveal"><p class="eyebrow">Keep the conversation going</p><h2 id="contact-heading">Got something<br><em>interesting?</em></h2><p>Security questions, game ideas, or something we could build together. I'd like to hear it.</p></div><div class="contact-links"><a class="contact-email" href="mailto:superabhinav05@gmail.com">Say hello.</a><a href="https://www.linkedin.com/in/abhinavboora/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Abhinav0234" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.instagram.com/abhinavboora_/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></section>
   </main>
-  <footer class="site-footer container"><p>© <span id="year">2026</span> Abhinav Boora</p><a href="#top">Back to top</a></footer>
+
+  <footer class="chapter contact printed" id="connect" aria-labelledby="contact-title">
+    <header class="chapter-head">
+      <h2 id="contact-title"><span>04</span>Contact</h2>
+      <div class="outlets">
+        <a href="https://github.com/Abhinav0234" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/abhinavboora/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/abhinavboora_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </header>
+    <div class="invite">
+      <p>I’d love to hear about internships, cybersecurity events, or a game you’re working on.</p>
+      <a href="mailto:superabhinav05@gmail.com">superabhinav05@gmail.com</a>
+    </div>
+    <div class="signoff">
+      <p>© <span id="year">2026</span> Abhinav Boora</p>
+      <button id="motion" type="button" aria-pressed="true" hidden>Motion <span>on</span></button>
+      <a href="#top">Back to cover</a>
+    </div>
+  </footer>
+
+  <dialog aria-label="Image preview">
+    <button type="button" aria-label="Close preview" autofocus>Close <span aria-hidden="true">×</span></button>
+    <img src="img/cyberquest-stage.jpg" alt="">
+  </dialog>
 </body>
 </html>

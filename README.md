@@ -1,4 +1,4 @@
-# Abhinav Boora — personal studio
+# Abhinav Boora — personal portfolio
 
 Personal website at [abhiboora.com](https://abhiboora.com), hosted on GitHub Pages.
 
@@ -16,23 +16,25 @@ Open http://127.0.0.1:8080. The website is a single page.
 
 ## Files
 
-- `index.html`: introduction and education, selected work, achievements, and contact.
-- `projects.html`: a small compatibility redirect for old project URLs.
-- `style.css`: shared design, responsive layout, and CSS animation.
-- `script.js`: navigation, project selection, achievement filters, and optional motion.
-- `img/`: CyberQuest hero photo, gameplay screenshot, and the actual IndyHAX logo from [indyhax.com](https://indyhax.com/logo.PNG). The logo and gameplay image use lossless WebP encoding with identical pixels to the original PNG files.
-- `img/badges/`: supplied scholarship and Pearson certification badges, losslessly encoded as WebP and displayed alongside their matching achievements.
-- `favicon.svg`: the site monogram.
-- `CNAME`: the existing custom domain. Keep this file when deploying to GitHub Pages.
+- `index.html` contains the cover, recognition, projects, profile, and contact information.
+- `projects.html` redirects old project URLs to the corresponding showcase.
+- `style.css` defines typography, responsive layouts, and animation.
+- `script.js` handles navigation, the Virginia clock, project views, previews, achievement filters, and optional motion.
+- `Abhinav-Boora-Resume.pdf` is linked from the cover, chapter navigation, and profile.
+- `fonts/` contains Anton, Instrument Serif, and Geist Variable (Latin WOFF2) with their SIL Open Font Licenses.
+- `img/` includes the CyberQuest photograph, gameplay screenshot, and the original [IndyHAX logo](https://indyhax.com/logo.PNG). The cover uses an inline SVG clipping path traced around the subject of the original 1600 × 1067 photograph.
+- `img/badges/` contains the scholarship and Pearson certification badges as lossless WebP files.
+- `favicon.svg` is the site monogram.
+- `CNAME` specifies the custom domain on GitHub Pages.
 
 ## Interaction and accessibility
 
-The hero blends a CyberQuest photo into the page background with CSS gradients, keeping the introduction readable on the left. On phones, the photo fades in below the introduction. Project selectors below it change the selected work without moving the reader. Every project and credential remains readable when JavaScript is unavailable. The mobile menu supports Escape and closes after navigation. All controls use native links or buttons with visible keyboard focus.
+The cover and profile both open the full CyberQuest photograph. Badges and the gameplay screenshot open in the same image viewer. The project showcase displays one project at a time. List view displays every description inline. Every project and credential remains readable when JavaScript is unavailable. Escape closes an open mobile menu or preview.
 
-Animations respect `prefers-reduced-motion`. Visitors can also turn motion off using the header control; the choice is stored locally, with no analytics or third-party tracking. If local storage is blocked, the choice lasts for the current page.
+Animations respect `prefers-reduced-motion`. The footer motion control saves the visitor's choice in local storage when available.
 
-Google Fonts supplies Newsreader and DM Sans. System font fallbacks work when fonts cannot load. Unfolded's door illustration is clearly labeled concept artwork; the Expedikiro image is the existing gameplay screenshot.
+Unfolded's CSS door illustration is concept artwork. The Expedikiro image is a gameplay screenshot.
 
 ## Editing
 
-Project content lives in HTML; JavaScript selects the corresponding article rather than keeping a second copy of its text. To change achievements, edit the rows under `achievementsGrid` and retain `data-cat="cert"` or `data-cat="comp"` for filtering. If adding a project, update the selectors, article, and `projectNames` list in `script.js`.
+Add each project as an article in `.reel` and link its ID from `.picker`. Keep existing IDs stable for direct links. Edit the lists in `.record` and retain the groups' `data-category="cert"` or `data-category="comp"` attributes for filtering. Update the résumé separately when details change.

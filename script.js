@@ -1,132 +1,178 @@
 'use strict';
 
-// Keep every section usable without JavaScript. Enhance only controls that exist.
-document.documentElement.classList.add('js');
 const root = document.documentElement;
+const motion = document.getElementById('motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const motionButton = document.querySelector('.motion-toggle');
-let motionPreference = null;
-try { motionPreference = localStorage.getItem('abhi-motion'); } catch { /* Storage may be disabled. */ }
-
-function motionAllowed() {
-  return !reducedMotion.matches && motionPreference !== 'off';
+let preference;
+try {
+  preference = localStorage.getItem('abhi-motion');
+} catch {
+  // The toggle still works for this visit when storage is disabled.
 }
 
 function updateMotion() {
-  const enabled = motionAllowed();
+  const enabled = !reducedMotion.matches && preference !== 'off';
   root.dataset.motion = enabled ? 'on' : 'off';
-  if (motionButton) {
-    motionButton.hidden = false;
-    motionButton.setAttribute('aria-pressed', String(enabled));
-    motionButton.setAttribute('aria-label', reducedMotion.matches ? 'Motion disabled by your system preference' : `Decorative motion ${enabled ? 'on' : 'off'}`);
-    motionButton.querySelector('span').textContent = enabled ? 'on' : 'off';
-    motionButton.disabled = reducedMotion.matches;
-  }
-  if (!enabled) {
-    document.getAnimations().forEach(animation => animation.finish());
-    document.querySelectorAll('.is-pending').forEach(element => element.classList.remove('is-pending'));
-  }
+  motion.disabled = reducedMotion.matches;
+  motion.setAttribute('aria-pressed', String(enabled));
+  motion.querySelector('span').textContent = root.dataset.motion;
+  motion.hidden = false;
 }
 
-motionButton?.addEventListener('click', () => {
-  motionPreference = motionAllowed() ? 'off' : 'on';
-  try { localStorage.setItem('abhi-motion', motionPreference); } catch { /* Keep the session preference. */ }
+motion.addEventListener('click', () => {
+  preference = root.dataset.motion === 'on' ? 'off' : 'on';
   updateMotion();
+  try {
+    localStorage.setItem('abhi-motion', preference);
+  } catch {
+    // Keep the in-memory preference.
+  }
 });
 reducedMotion.addEventListener('change', updateMotion);
 updateMotion();
 
-// Mobile navigation remains a normal link list when JavaScript is unavailable.
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-function setMenuOpen(open) {
-  if (!navToggle || !navLinks) return;
-  navLinks.classList.toggle('is-open', open);
-  navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.textContent = open ? 'Close' : 'Menu';
-}
-if (navToggle && navLinks) {
-  navToggle.hidden = false;
-  navToggle.addEventListener('click', () => setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true'));
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
-  document.addEventListener('click', event => { if (!event.target.closest('.site-header')) setMenuOpen(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-      setMenuOpen(false);
-      navToggle.focus();
-    }
-  });
-  window.matchMedia('(min-width: 621px)').addEventListener('change', event => { if (event.matches) setMenuOpen(false); });
+const time = document.querySelector('.place time');
+const virginiaTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'
+});
+
+function updateTime() {
+  const now = new Date();
+  time.textContent = virginiaTime.format(now);
+  time.dateTime = now.toISOString();
+  time.hidden = false;
+  setTimeout(updateTime, 60000 - Date.now() % 60000);
 }
 
-const header = document.querySelector('.site-header');
-let scrollScheduled = false;
-function updateHeader() { header?.classList.toggle('is-scrolled', window.scrollY > 20); scrollScheduled = false; }
-window.addEventListener('scroll', () => { if (!scrollScheduled) { scrollScheduled = true; requestAnimationFrame(updateHeader); } }, { passive: true });
-updateHeader();
+updateTime();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-const year = document.getElementById('year');
-if (year) year.textContent = new Date().getFullYear();
+// Keep the chapter menu accessible as plain links before enhancement.
+const reader = document.querySelector('.reader');
+const menu = reader.querySelector('.menu');
+const chapterLinks = [...document.querySelectorAll('#chapters a')];
+const chapters = chapterLinks.map(link => document.querySelector(link.hash));
+menu.hidden = false;
 
-// Project selection keeps the work section in place while changing its spread.
-const projectNames = ['indy', 'unfolded', 'expedikiro'];
-const panels = [...document.querySelectorAll('[data-project]')];
-const projectButtons = [...document.querySelectorAll('[data-project-select]')];
-let selectedProject = 'indy';
-
-function selectProject(name, { animate = true } = {}) {
-  if (!projectNames.includes(name) || !panels.length) return;
-  const changed = selectedProject !== name;
-  selectedProject = name;
-  projectButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectSelect === name)));
-  panels.forEach(panel => {
-    const active = panel.dataset.project === name;
-    panel.hidden = !active;
-    if (active && changed && animate && motionAllowed()) {
-      panel.getAnimations().forEach(animation => animation.cancel());
-      panel.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
-    }
-  });
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
 }
 
-if (panels.length) {
-  document.querySelector('.project-picker').hidden = false;
-  const initial = location.hash.replace('#project-', '');
-  selectProject(projectNames.includes(initial) ? initial : 'indy', { animate: false });
-  projectButtons.forEach(button => button.addEventListener('click', () => selectProject(button.dataset.projectSelect)));
-  window.addEventListener('hashchange', () => {
-    const name = location.hash.replace('#project-', '');
-    if (projectNames.includes(name)) selectProject(name);
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') === 'true';
+  menu.setAttribute('aria-expanded', String(!open));
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+reader.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!reader.contains(event.target)) closeMenu();
+});
+window.matchMedia('(max-width: 46rem)').addEventListener('change', closeMenu);
+
+let activeChapter;
+function updateNavigation() {
+  const bottom = Math.ceil(window.scrollY + window.innerHeight) >= root.scrollHeight;
+  const threshold = Math.max(reader.offsetHeight + 1, window.innerHeight * .27);
+  const current = bottom ? chapters.at(-1) : chapters.findLast(chapter =>
+    chapter.getBoundingClientRect().top <= threshold
+  );
+  if (current === activeChapter) return;
+  activeChapter = current;
+  chapterLinks.forEach((link, index) => {
+    if (chapters[index] === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
 }
 
-// A quiet, one-time entrance when a section actually reaches the viewport.
-if ('IntersectionObserver' in window && motionAllowed()) {
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.remove('is-pending');
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+
+// The spread and the list use the same articles. Direct links select a spread.
+const reel = document.querySelector('.reel');
+const picker = document.querySelector('.picker');
+const projectLinks = [...picker.querySelectorAll('a')];
+const projects = projectLinks.map(link => document.querySelector(link.hash));
+let selected = projects[0];
+
+function chooseProject(project) {
+  selected = project;
+  projects.forEach((article, index) => {
+    const active = article === selected;
+    article.hidden = !active && !reel.classList.contains('list');
+    if (active) projectLinks[index].setAttribute('aria-current', 'true');
+    else projectLinks[index].removeAttribute('aria-current');
+  });
+}
+
+projectLinks.forEach((link, index) => {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    chooseProject(projects[index]);
+    history.replaceState(null, '', link.hash);
+  });
+});
+
+function followProjectLink() {
+  const project = projects.find(article => '#' + article.id === location.hash);
+  if (!project) return;
+  chooseProject(project);
+  project.scrollIntoView();
+}
+
+function setupChoices(attribute, select) {
+  const buttons = document.querySelectorAll(`[data-${attribute}]`);
+  buttons.forEach(button => {
+    button.parentElement.hidden = false;
+    button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      select(button.dataset[attribute]);
+      updateNavigation();
     });
-  }, { threshold: .08, rootMargin: '0px 0px -20px 0px' });
-  reveals.forEach(element => {
-    if (element.getBoundingClientRect().top > window.innerHeight) element.classList.add('is-pending');
-    observer.observe(element);
   });
 }
 
-const filters = [...document.querySelectorAll('[data-filter]')];
-const achievements = [...document.querySelectorAll('[data-cat]')];
-if (filters.length && achievements.length) {
-  document.getElementById('filterTabs').hidden = false;
-  filters.forEach(filter => filter.addEventListener('click', () => {
-    filters.forEach(button => {
-      const selected = filter === button;
-      button.classList.toggle('active', selected);
-      button.setAttribute('aria-pressed', String(selected));
+setupChoices('filter', filter => {
+  document.querySelectorAll('[data-category]').forEach(group => {
+    group.hidden = filter !== 'all' && filter !== group.dataset.category;
+  });
+});
+
+setupChoices('layout', layout => {
+  const list = layout === 'list';
+  reel.classList.toggle('list', list);
+  picker.hidden = list;
+  chooseProject(selected);
+});
+
+picker.hidden = false;
+chooseProject(selected);
+window.addEventListener('hashchange', followProjectLink);
+followProjectLink();
+updateNavigation();
+
+// Leave direct asset links usable when native dialogs are unavailable.
+const dialog = document.querySelector('dialog');
+if (typeof dialog.showModal === 'function') {
+  const image = dialog.querySelector('img');
+  document.querySelectorAll('[data-enlarge]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img')?.alt || 'Abhinav speaking at CyberQuest 2026';
+      dialog.classList.toggle('badge', Boolean(link.closest('.honors')));
+      dialog.showModal();
     });
-    achievements.forEach(item => { item.hidden = filter.dataset.filter !== 'all' && item.dataset.cat !== filter.dataset.filter; });
-  }));
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target.closest('button')) dialog.close();
+  });
 }
